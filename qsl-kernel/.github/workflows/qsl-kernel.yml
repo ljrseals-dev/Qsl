@@ -1,0 +1,12 @@
+name: qsl-kernel
+on:
+  push:
+    paths: ['qsl-kernel/**']
+  pull_request:
+    paths: ['qsl-kernel/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S qsl-kernel -B build && cmake --build build && ctest --test-dir build --output-on-failure
